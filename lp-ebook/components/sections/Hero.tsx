@@ -1,10 +1,12 @@
-import { CheckCircle2, Zap, ArrowRight, ShieldCheck, Download, BookOpen, Sparkles } from "lucide-react";
+import { CheckCircle2, Zap, ArrowRight, ShieldCheck, Download, BookOpen, Sparkles, FileDown } from "lucide-react";
 import { BookMockup } from "@/components/BookMockup";
 import { pricingPackages, formatRupiah } from "@/data/pricing";
+import { getBasePath } from "@/lib/config";
 
 export function Hero() {
   const onlinePkg = pricingPackages.find((p) => p.id === "online")!;
   const pdfPkg = pricingPackages.find((p) => p.id === "pdf")!;
+  const samplePdfUrl = `${getBasePath()}/sampel_main.pdf`;
 
   return (
     <section className="relative bg-gradient-to-b from-[#091324] via-[#0d1d38] to-[#0f244a] text-white pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden border-b border-slate-800">
@@ -67,6 +69,7 @@ export function Hero() {
 
             {/* Action Buttons Box */}
             <div className="pt-4 space-y-4">
+              <div className="flex flex-col gap-4 mx-auto lg:mx-0 sm:w-fit">
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
                 
                 {/* CTA 1: Online Reading */}
@@ -108,6 +111,18 @@ export function Hero() {
                   </div>
                 </a>
 
+              </div>
+
+              {/* Sampel Gratis */}
+              <a
+                href={samplePdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 w-full py-3 px-4 bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-bold text-sm rounded-xl shadow-lg shadow-emerald-950/40 border border-emerald-400/40 transition-all hover:scale-[1.02] cursor-pointer"
+              >
+                <FileDown className="w-4 h-4 text-white shrink-0" />
+                <span>Belum yakin? Download sampel gratis</span>
+              </a>
               </div>
 
               {/* Trust Indicators */}
